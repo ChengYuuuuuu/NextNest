@@ -1,6 +1,6 @@
 import {createContext,useContext,useEffect,useState} from 'react';
 
-const KEY='campusloop-buyback-v1';
+const KEY='nextnest-buyback-v1';
 export const product={name:'Dell P2422H 23.8-inch Full HD Monitor',shortName:'Dell P2422H',image:'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=900&q=85',specs:['23.8-inch IPS display','1920 × 1080 Full HD','60 Hz refresh rate','HDMI, DisplayPort and VGA']};
 export const initialApplication={applicationId:'CL-0001',category:'Monitors',brand:'Dell',model:'P2422H',originalPrice:169,purchaseYear:2024,proof:true,photos:[],conditionAnswers:{},estimatedOffer:null,booking:{venue:'Kemp Porter Buildings, Imperial College London',date:null,slot:null,reference:null},inspection:{status:'pending',received:false,results:{},serial:'',notes:'',adjustment:0,reason:'',finalOffer:null},sellerDecision:null,payout:{status:'not_started',amount:null,reference:null,date:null},status:'draft'};
 const Context=createContext(null);

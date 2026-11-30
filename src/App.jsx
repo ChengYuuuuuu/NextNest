@@ -11,13 +11,13 @@ import SellForm from './pages/SellForm';
 import StaffInspection from './pages/StaffInspection';
 
 export default function App(){
-  const [accommodation,setAccommodation]=useState(()=>localStorage.getItem('campusloop-accommodation')||'Kemp Porter Buildings');
-  useEffect(()=>localStorage.setItem('campusloop-accommodation',accommodation),[accommodation]);
+  const [accommodation,setAccommodation]=useState(()=>localStorage.getItem('nextnest-accommodation')||localStorage.getItem('campusloop-accommodation')||'Kemp Porter Buildings');
+  useEffect(()=>localStorage.setItem('nextnest-accommodation',accommodation),[accommodation]);
   return <PhoneFrame><Routes>
     <Route path="/" element={<Navigate to="/explore" replace/>}/>
     <Route path="/explore" element={<Explore accommodation={accommodation} setAccommodation={setAccommodation}/>}/>
     <Route path="/product/:id" element={<ProductDetail accommodation={accommodation}/>}/>
-    <Route path="/checkout/:id" element={<Checkout accommodation={accommodation}/>}/>
+    <Route path="/checkout/:id" element={<Checkout accommodation={accommodation} setAccommodation={setAccommodation}/>}/>
     <Route path="/sell" element={<Sell/>}/><Route path="/sell/new" element={<SellForm/>}/><Route path="/sell/:step" element={<SellForm/>}/>
     <Route path="/staff" element={<StaffInspection/>}/>
     <Route path="/orders" element={<Orders/>}/><Route path="/profile" element={<Profile accommodation={accommodation}/>}/>
