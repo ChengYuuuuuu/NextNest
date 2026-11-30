@@ -2,7 +2,10 @@ import {useEffect,useState} from 'react';
 
 function getPhoneScale(){
   if(typeof window==='undefined')return 1;
-  if(window.innerWidth<=600)return 1;
+  const isMobile=window.innerWidth<=600||(
+    window.matchMedia('(pointer: coarse)').matches&&window.innerWidth<=1024
+  );
+  if(isMobile)return 1;
   return Math.min(1,(window.innerHeight-20)/872,(window.innerWidth-20)/413);
 }
 
